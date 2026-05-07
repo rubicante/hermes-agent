@@ -332,11 +332,9 @@ export const coreCommands: SlashCommand[] = [
 
         if (text) {
           return sys(`copied ${text.length} characters`)
-        } else {
-          return sys(
-            'clipboard copy failed — try HERMES_TUI_FORCE_OSC52=1 to force the escape sequence; HERMES_TUI_DEBUG_CLIPBOARD=1 for details'
-          )
         }
+        // Native selection copy failed — fall through to assistant
+        // message path which has the OSC 52 fallback.
       }
 
       if (arg && Number.isNaN(parseInt(arg, 10))) {
